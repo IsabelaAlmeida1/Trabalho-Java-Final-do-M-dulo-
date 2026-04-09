@@ -1,0 +1,138 @@
+public class Aluno {
+
+    private String nome;
+    private int matricula;
+    private double nota1;
+    private double nota2;
+
+    public Aluno(String nome, int matricula, double nota1, double nota2) {
+        this.nome = nome;
+        this.matricula = matricula;
+        this.nota1 = nota1;
+        this.nota2 = nota2;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public int getMatricula() {
+        return matricula;
+    }
+
+    public double calcularMedia() {
+        return (nota1 + nota2) / 2;
+    }
+
+    public String situacao() {
+        if (calcularMedia() >= 7) {
+            return "Aprovado";
+        } else {
+            return "Reprovado";
+        }
+    }
+}
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        Aluno[] alunos = new Aluno[100];
+        int total = 0;
+        int opcao;
+
+        do {
+            System.out.println("\n=== SISTEMA DE ALUNOS ===");
+            System.out.println("1 - Cadastrar aluno");
+            System.out.println("2 - Listar alunos");
+            System.out.println("3 - Buscar por matrícula");
+            System.out.println("4 - Calcular média");
+            System.out.println("5 - Situação do aluno");
+            System.out.println("0 - Sair");
+            System.out.print("Escolha: ");
+            opcao = sc.nextInt();
+
+            switch (opcao) {
+
+                case 1:
+                    sc.nextLine();
+                    System.out.print("Nome: ");
+                    String nome = sc.nextLine();
+
+                    System.out.print("Matrícula: ");
+                    int matricula = sc.nextInt();
+
+                    System.out.print("Nota 1: ");
+                    double n1 = sc.nextDouble();
+
+                    System.out.print("Nota 2: ");
+                    double n2 = sc.nextDouble();
+
+                    alunos[total] = new Aluno(nome, matricula, n1, n2);
+                    total++;
+
+                    System.out.println("Aluno cadastrado!");
+                    break;
+
+                case 2:
+                    for (int i = 0; i < total; i++) {
+                        System.out.println("Nome: " + alunos[i].getNome());
+                        System.out.println("Matrícula: " + alunos[i].getMatricula());
+                        System.out.println("-------------------");
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Digite a matrícula: ");
+                    int busca = sc.nextInt();
+                    boolean achou = false;
+
+                    for (int i = 0; i < total; i++) {
+                        if (alunos[i].getMatricula() == busca) {
+                            System.out.println("Aluno encontrado: " + alunos[i].getNome());
+                            achou = true;
+                        }
+                    }
+
+                    if (!achou) {
+                        System.out.println("Aluno não encontrado.");
+                    }
+                    break;
+
+                case 4:
+                    System.out.print("Matrícula: ");
+                    int matMedia = sc.nextInt();
+
+                    for (int i = 0; i < total; i++) {
+                        if (alunos[i].getMatricula() == matMedia) {
+                            System.out.println("Média: " + alunos[i].calcularMedia());
+                        }
+                    }
+                    break;
+
+                case 5:
+                    System.out.print("Matrícula: ");
+                    int matSit = sc.nextInt();
+
+                    for (int i = 0; i < total; i++) {
+                        if (alunos[i].getMatricula() == matSit) {
+                            System.out.println("Situação: " + alunos[i].situacao());
+                        }
+                    }
+                    break;
+
+                case 0:
+                    System.out.println("Encerrando...");
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
+
+        } while (opcao != 0);
+
+        sc.close();
+    }
+}
